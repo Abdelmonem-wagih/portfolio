@@ -15,7 +15,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
@@ -23,457 +23,357 @@
 
 <body>
 
-    <div class="ide">
+    <div class="bg-glow" aria-hidden="true"></div>
 
-        <!-- ===== TITLE BAR ===== -->
-        <header class="title-bar">
-            <div class="tb-left">
-                <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle explorer">☰</button>
-                <div class="tb-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-                <span class="tb-title">wagih-portfolio — Code</span>
-            </div>
-            <nav class="tb-menu" aria-hidden="true">
-                <span>File</span><span>Edit</span><span>View</span><span>Run</span>
+    <!-- ===== NAV ===== -->
+    <header class="nav" id="nav">
+        <div class="nav-inner">
+            <a href="#top" class="logo">AW<span class="dot">.</span></a>
+            <nav class="nav-links" id="navLinks">
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#experience">Experience</a>
+                <a href="#projects">Projects</a>
+                <a href="#contact">Contact</a>
             </nav>
-            <button class="tb-run" data-open="contact">▶ Run &nbsp;Hire&nbsp;Me</button>
-        </header>
+            <div class="nav-actions">
+                <a class="btn btn-ghost" href="https://github.com/Abdelmonem-wagih" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.56v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.53-1.33-1.29-1.69-1.29-1.69-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.77 2.72 1.26 3.38.96.1-.76.4-1.26.74-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.64 1.59.24 2.76.12 3.05.74.8 1.18 1.82 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.07.78 2.16v3.2c0 .31.21.67.79.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>
+                </a>
+                <a class="btn btn-primary" href="#contact">Hire Me</a>
+                <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
 
-        <div class="ide-body">
+    <main id="top">
 
-            <!-- ===== SIDEBAR / EXPLORER ===== -->
-            <aside class="sidebar" id="sidebar">
-                <div class="sidebar-header">EXPLORER</div>
-                <div class="tree-root">WAGIH-PORTFOLIO</div>
-                <ul class="tree">
-                    <li><button class="tree-file active" data-open="readme"><span class="tree-ext">md</span>README.md</button></li>
-                    <li><button class="tree-file" data-open="experience"><span class="tree-ext">log</span>experience.log</button></li>
-                    <li><button class="tree-file" data-open="skills"><span class="tree-ext">json</span>skills.json</button></li>
-                    <li class="tree-folder">
-                        <button class="tree-folder-label" id="projectsToggle">
-                            <span class="tree-caret">▾</span> projects
-                        </button>
-                        <ul class="tree-sub" id="projectsSub">
-                            <li><button class="tree-file" data-open="proj-hse"><span class="tree-ext">dart</span>hse_rewards.dart</button></li>
-                            <li><button class="tree-file" data-open="proj-qara"><span class="tree-ext">dart</span>qara_trading.dart</button></li>
-                            <li><button class="tree-file" data-open="proj-fiedk"><span class="tree-ext">dart</span>fiedk.dart</button></li>
-                            <li><button class="tree-file" data-open="proj-alfa"><span class="tree-ext">dart</span>alfa.dart</button></li>
-                            <li><button class="tree-file" data-open="proj-triage"><span class="tree-ext">dart</span>triage_ai.dart</button></li>
-                            <li><button class="tree-file" data-open="proj-safechild"><span class="tree-ext">dart</span>safechild.dart</button></li>
-                            <li><button class="tree-file" data-open="proj-wrd"><span class="tree-ext">dart</span>wrd.dart</button></li>
-                            <li><button class="tree-file" data-open="proj-najda"><span class="tree-ext">dart</span>najda.dart</button></li>
-                            <li><button class="tree-file" data-open="proj-zero"><span class="tree-ext">dart</span>zero.dart</button></li>
-                            <li><button class="tree-file" data-open="proj-jarvis"><span class="tree-ext">py</span>jarvis.py</button></li>
-                        </ul>
-                    </li>
-                    <li><button class="tree-file" data-open="contact"><span class="tree-ext">sh</span>contact.sh</button></li>
-                </ul>
-            </aside>
-            <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+        <!-- ===== HERO ===== -->
+        <section class="hero">
+            <div class="hero-inner">
+                <p class="eyebrow reveal">Flutter Developer · Cairo, Egypt · Open to Remote</p>
+                <h1 class="hero-title reveal">
+                    I build <span class="grad">production-grade</span><br> Flutter apps, end to end.
+                </h1>
+                <p class="hero-sub reveal">
+                    3+ years turning Figma files into pixel-perfect, scalable apps — from B2B
+                    platforms authenticating millions of products to on-demand marketplaces and
+                    AI-powered mobile experiences.
+                </p>
+                <div class="hero-actions reveal">
+                    <a class="btn btn-primary btn-lg" href="mailto:abdowagih38@gmail.com">Let's talk →</a>
+                    <a class="btn btn-outline btn-lg" href="#projects">View my work</a>
+                </div>
+                <div class="hero-stats reveal">
+                    <div class="stat"><span class="stat-num">3+</span><span class="stat-label">Years experience</span></div>
+                    <div class="stat"><span class="stat-num">17+</span><span class="stat-label">Apps shipped</span></div>
+                    <div class="stat"><span class="stat-num">28M+</span><span class="stat-label">Products authenticated</span></div>
+                    <div class="stat"><span class="stat-num">10K+</span><span class="stat-label">Play Store installs</span></div>
+                </div>
+            </div>
+        </section>
 
-            <!-- ===== EDITOR ===== -->
-            <main class="editor">
-                <div class="tab-bar" id="tabBar"></div>
+        <!-- ===== ABOUT ===== -->
+        <section class="section" id="about">
+            <div class="section-inner">
+                <p class="kicker reveal">01 · About</p>
+                <div class="about-grid">
+                    <h2 class="section-title reveal">Clean Architecture is not optional. It's how I build.</h2>
+                    <p class="about-text reveal">
+                        I'm a Flutter developer specialized in Dart, with hands-on experience across
+                        e-commerce, on-demand services, real-time tracking, AI integration, and B2B
+                        supply-chain platforms. I work in Clean Architecture with Cubit/BLoC, wire up
+                        REST APIs end-to-end, and ship to both the App Store and Google Play. I care
+                        about pixel-perfect Figma implementation as much as I care about what happens
+                        when the network drops.
+                    </p>
+                </div>
+            </div>
+        </section>
 
-                <div class="panes" id="panes">
+        <!-- ===== SKILLS ===== -->
+        <section class="section" id="skills">
+            <div class="section-inner">
+                <p class="kicker reveal">02 · Skills</p>
+                <h2 class="section-title reveal">What I work with</h2>
+                <div class="skills-grid">
+                    <div class="skill-card reveal">
+                        <h3>Language &amp; Framework</h3>
+                        <div class="tags"><span>Dart</span><span>Flutter</span><span>iOS &amp; Android</span></div>
+                    </div>
+                    <div class="skill-card reveal">
+                        <h3>Architecture</h3>
+                        <div class="tags"><span>Clean Architecture</span><span>SOLID</span><span>MVVM</span><span>Modular</span></div>
+                    </div>
+                    <div class="skill-card reveal">
+                        <h3>State Management</h3>
+                        <div class="tags"><span>Cubit</span><span>BLoC</span><span>Provider</span><span>Riverpod</span></div>
+                    </div>
+                    <div class="skill-card reveal">
+                        <h3>Networking &amp; Nav</h3>
+                        <div class="tags"><span>GoRouter</span><span>Dio</span><span>REST APIs</span><span>dartz / Either</span></div>
+                    </div>
+                    <div class="skill-card reveal">
+                        <h3>DI &amp; Storage</h3>
+                        <div class="tags"><span>get_it</span><span>injectable</span><span>Firebase</span><span>Hive</span><span>SQLite</span></div>
+                    </div>
+                    <div class="skill-card reveal">
+                        <h3>UI &amp; Design</h3>
+                        <div class="tags"><span>Figma-to-Flutter</span><span>Animations</span><span>RTL / LTR</span><span>Responsive</span></div>
+                    </div>
+                    <div class="skill-card reveal">
+                        <h3>Integrations</h3>
+                        <div class="tags"><span>Payment Gateways</span><span>Google Maps</span><span>QR / NFC</span><span>TFLite AI</span></div>
+                    </div>
+                    <div class="skill-card reveal">
+                        <h3>Quality &amp; Workflow</h3>
+                        <div class="tags"><span>Unit / Widget Testing</span><span>Git &amp; GitHub</span><span>CI/CD</span><span>Agile</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-                    <!-- README -->
-                    <section class="pane active" data-file="readme" data-label="README.md" data-lang="Markdown">
-                        <div class="readme">
-                            <h1>AbdElMonem Wagih</h1>
-                            <p class="readme-sub">Flutter Developer — Cairo, Egypt (Open to Remote)</p>
-                            <div class="badges">
-                                <span class="badge">available: full-time</span>
-                                <span class="badge">experience: 3+ years</span>
-                                <span class="badge">shipped: 8+ apps</span>
+        <!-- ===== EXPERIENCE ===== -->
+        <section class="section" id="experience">
+            <div class="section-inner">
+                <p class="kicker reveal">03 · Experience</p>
+                <h2 class="section-title reveal">Career history</h2>
+                <div class="timeline">
+                    <div class="tl-item reveal">
+                        <div class="tl-dot"></div>
+                        <div class="tl-content">
+                            <div class="tl-head">
+                                <h3>Flutter Developer</h3>
+                                <span class="tl-date">Oct 2024 – Nov 2026</span>
                             </div>
-                            <p>
-                                I build production Flutter apps end-to-end — from pixel-perfect Figma implementation
-                                to Clean Architecture, REST API integration, and release to the App Store and Google
-                                Play. My work includes a supply-chain app that's part of a platform authenticating
-                                <strong> 28M+ products across 3 countries</strong>, and a loyalty app at
-                                <strong> 10,000+ installs</strong> on Google Play.
-                            </p>
-                            <hr>
-                            <h2>## Stack</h2>
-                            <p class="stack-line">Flutter · Dart · Clean Architecture · Cubit / BLoC · GoRouter · Dio · Firebase · REST APIs · Google Maps · TFLite</p>
-                            <hr>
-                            <h2>## Quick links</h2>
-                            <ul class="jumplist">
-                                <li><a href="#" class="jumplink" data-open="experience">→ experience.log <span>career history, git-log style</span></a></li>
-                                <li><a href="#" class="jumplink" data-open="skills">→ skills.json <span>full technical skill map</span></a></li>
-                                <li><a href="#" class="jumplink" data-open="proj-hse">→ projects/ <span>8 production case studies, 2 in progress</span></a></li>
-                                <li><a href="#" class="jumplink" data-open="contact">→ contact.sh <span>get in touch</span></a></li>
+                            <p class="tl-company">Qara Digital Solutions · Cairo, Egypt</p>
+                            <ul>
+                                <li>Led development of HSE Rewards (10K+ installs) and Qara Trading using Clean Architecture, Cubit, GoRouter, and Dio.</li>
+                                <li>Converted detailed Figma designs into pixel-perfect, responsive UIs with full Arabic RTL / English LTR localization.</li>
+                                <li>Integrated REST APIs end-to-end — auth interceptors, token refresh, dartz Either error handling — plus Firebase Push Notifications.</li>
+                                <li>Built QR/NFC product-authentication, reward accumulation, and gift redemption flows.</li>
                             </ul>
-                            <p class="cursor-line">AbdElMonem@portfolio <span class="blink">▌</span></p>
                         </div>
-                    </section>
-
-                    <!-- EXPERIENCE.LOG -->
-                    <section class="pane" data-file="experience" data-label="experience.log" data-lang="Log">
-                        <pre class="code log"><code><span class="c">$ git log --reverse=false --stat</span>
-
-<span class="hash">commit 9f3a21c</span> <span class="ref">(HEAD -&gt; main, origin/main)</span>
-Author: AbdElMonem Wagih &lt;abdowagih38@gmail.com&gt;
-Date:   Oct 2024 — Nov 2026
-
-    Flutter Developer @ Qara Digital Solutions
-
-    - Built and shipped HSE Rewards (10,000+ downloads) using Clean
-      Architecture, Cubit, GoRouter, and Dio
-    - Built Qara Trading, part of a platform that has authenticated
-      28M+ products across Egypt, Saudi Arabia, and Kenya
-    - Delivered full Arabic RTL / English LTR localization and
-      pixel-perfect Figma-to-Flutter UI across both apps
-    - Implemented QR/NFC product-authentication and reward flows
-      end-to-end, including auth interceptors and token refresh
-
-<span class="hash">commit 6b1d8e4</span>
-Author: AbdElMonem Wagih &lt;abdowagih38@gmail.com&gt;
-Date:   Jan 2024 — Jun 2024
-
-    Flutter Developer (Part-Time) @ Alfa App
-
-    - Built UI and BLoC state-management modules for a cosmetics
-      and pharmacy e-commerce app shipped on Google Play & App Store
-    - Implemented JWT + OTP authentication and Firebase Auth/Firestore
-    - Fixed critical bugs and optimized performance, iOS & Android
-
-<span class="hash">commit 2a4f9c1</span>
-Author: AbdElMonem Wagih &lt;abdowagih38@gmail.com&gt;
-Date:   Jan 2023 — Aug 2023
-
-    Flutter Developer (Part-Time) @ Fiedk
-
-    - Shipped a dual-role (customer/provider) on-demand marketplace
-      app with real-time GPS tracking and in-app payments
-    - Delivered Figma-to-Flutter UI for both roles with consistent
-      behavior across screen sizes
-
-<span class="hash">commit 0000000</span> <span class="ref">(tag: graduated)</span>
-Author: AbdElMonem Wagih &lt;abdowagih38@gmail.com&gt;
-Date:   Jun 2021
-
-    B.Sc. in Engineering — Suez Canal University, Cairo, Egypt
-</code></pre>
-                    </section>
-
-                    <!-- SKILLS.JSON -->
-                    <section class="pane" data-file="skills" data-label="skills.json" data-lang="JSON">
-                        <pre class="code json"><code><span class="p">{</span>
-  <span class="k">"languages"</span>: [<span class="s">"Dart"</span>],
-  <span class="k">"framework"</span>: <span class="s">"Flutter (iOS &amp; Android)"</span>,
-  <span class="k">"architecture"</span>: [<span class="s">"Clean Architecture"</span>, <span class="s">"SOLID"</span>, <span class="s">"MVVM"</span>, <span class="s">"Modular Feature Structure"</span>],
-  <span class="k">"state_management"</span>: [<span class="s">"Cubit"</span>, <span class="s">"BLoC"</span>, <span class="s">"Provider"</span>, <span class="s">"Riverpod"</span>],
-  <span class="k">"navigation_networking"</span>: [<span class="s">"GoRouter"</span>, <span class="s">"Dio"</span>, <span class="s">"REST APIs"</span>, <span class="s">"dartz / Either error handling"</span>],
-  <span class="k">"persistence_di"</span>: [<span class="s">"Firebase (Auth, Firestore, Push, Cloud Functions)"</span>, <span class="s">"get_it"</span>, <span class="s">"injectable"</span>, <span class="s">"Hive"</span>, <span class="s">"SQLite"</span>, <span class="s">"ObjectBox"</span>],
-  <span class="k">"ui"</span>: [<span class="s">"Figma-to-Flutter"</span>, <span class="s">"Responsive Design"</span>, <span class="s">"Animations"</span>, <span class="s">"RTL / LTR Localization"</span>],
-  <span class="k">"integrations"</span>: [<span class="s">"Payment Gateways"</span>, <span class="s">"Google Maps SDK"</span>, <span class="s">"QR / NFC"</span>, <span class="s">"TFLite on-device AI"</span>],
-  <span class="k">"quality"</span>: [<span class="s">"Unit Testing"</span>, <span class="s">"Widget Testing"</span>, <span class="s">"TDD Basics"</span>, <span class="s">"Performance Optimization"</span>],
-  <span class="k">"workflow"</span>: [<span class="s">"Git &amp; GitHub"</span>, <span class="s">"Agile / Scrum"</span>, <span class="s">"Code Review"</span>, <span class="s">"Figma"</span>, <span class="s">"Postman"</span>]
-<span class="p">}</span></code></pre>
-                    </section>
-
-                    <!-- PROJECTS -->
-                    <section class="pane" data-file="proj-hse" data-label="hse_rewards.dart" data-lang="Dart">
-                        <pre class="code dart"><code><span class="c">/// HSE Rewards — B2B Loyalty &amp; Anti-Counterfeit Platform</span>
-<span class="c">/// Qara Digital Solutions · Live on Google Play</span>
-
-<span class="c">// PROBLEM</span>
-<span class="c">// Distributors had no reliable way to verify genuine HSE products</span>
-<span class="c">// in the field, and the brand had no loyalty mechanism to retain</span>
-<span class="c">// its distributor network.</span>
-
-<span class="c">// BUILT</span>
-<span class="c">// A Flutter app where distributors scan QR/NFC tags to authenticate</span>
-<span class="c">// products, accumulate reward points, and redeem gifts — plus a</span>
-<span class="c">// referral program and a live deal feed with push notifications.</span>
-
-<span class="k">class</span> <span class="t">HseRewards</span> <span class="k">extends</span> <span class="t">ProductionApp</span> <span class="p">{</span>
-  <span class="k">final</span> architecture      <span class="o">=</span> <span class="t">CleanArchitecture</span>(layers: [<span class="t">Presentation</span>, <span class="t">Domain</span>, <span class="t">Data</span>]);
-  <span class="k">final</span> stateManagement  <span class="o">=</span> <span class="t">Cubit</span>();
-  <span class="k">final</span> navigation       <span class="o">=</span> <span class="t">GoRouter</span>();
-  <span class="k">final</span> network          <span class="o">=</span> <span class="t">Dio</span>();
-  <span class="k">final</span> errorHandling    <span class="o">=</span> <span class="t">Either</span>&lt;Failure, Success&gt;(); <span class="c">// dartz</span>
-<span class="p">}</span>
-
-<span class="c">// RESULT</span>
-<span class="c">// 10,000+ downloads on Google Play. Became Qara's flagship</span>
-<span class="c">// distributor-facing product, with QR/NFC authentication now core</span>
-<span class="c">// to the company's anti-counterfeit strategy.</span></code></pre>
-                        <div class="pane-links">
-                            <a href="https://play.google.com/store/apps/details?id=com.qara.hse" target="_blank" rel="noopener noreferrer">▸ Google Play</a>
+                    </div>
+                    <div class="tl-item reveal">
+                        <div class="tl-dot"></div>
+                        <div class="tl-content">
+                            <div class="tl-head">
+                                <h3>Flutter Developer <span class="tl-tag">Part-Time</span></h3>
+                                <span class="tl-date">Jan 2024 – Jun 2024</span>
+                            </div>
+                            <p class="tl-company">Alfa App · Remote</p>
+                            <ul>
+                                <li>Built UI components and integrated Firebase Auth/Firestore for a cosmetics &amp; pharmacy e-commerce app live on both stores.</li>
+                                <li>Implemented BLoC state management, PDF invoice generation, and JWT + OTP authentication.</li>
+                                <li>Fixed critical bugs and optimized performance across iOS and Android.</li>
+                            </ul>
                         </div>
-                    </section>
-
-                    <section class="pane" data-file="proj-qara" data-label="qara_trading.dart" data-lang="Dart">
-                        <pre class="code dart"><code><span class="c">/// Qara Trading — Supply-Chain &amp; Product Authentication</span>
-<span class="c">/// Qara Digital Solutions · Live on Google Play</span>
-
-<span class="c">// PROBLEM</span>
-<span class="c">// Qara's distributor network across Egypt, Saudi Arabia, and Kenya</span>
-<span class="c">// had no unified way to authenticate products or manage orders</span>
-<span class="c">// digitally, leaving the supply chain exposed to counterfeiting.</span>
-
-<span class="c">// BUILT</span>
-<span class="c">// A Flutter app for distributors to authenticate products and</span>
-<span class="c">// manage orders, as part of Qara's wider authentication platform.</span>
-
-<span class="k">class</span> <span class="t">QaraTrading</span> <span class="k">extends</span> <span class="t">ProductionApp</span> <span class="p">{</span>
-  <span class="k">final</span> architecture      <span class="o">=</span> <span class="t">CleanArchitecture</span>();
-  <span class="k">final</span> stateManagement  <span class="o">=</span> <span class="t">Cubit</span>();
-  <span class="k">final</span> navigation       <span class="o">=</span> <span class="t">GoRouter</span>();
-  <span class="k">final</span> network          <span class="o">=</span> <span class="t">Dio</span>();
-  <span class="k">final</span> markets          <span class="o">=</span> [<span class="s">'Egypt'</span>, <span class="s">'Saudi Arabia'</span>, <span class="s">'Kenya'</span>];
-<span class="p">}</span>
-
-<span class="c">// RESULT</span>
-<span class="c">// Part of a platform that has authenticated 28M+ products</span>
-<span class="c">// across 3 countries.</span></code></pre>
-                        <div class="pane-links">
-                            <a href="https://play.google.com/store/apps/details?id=onesource.shiftdigitalsolutions.qaratrading" target="_blank" rel="noopener noreferrer">▸ Google Play</a>
+                    </div>
+                    <div class="tl-item reveal">
+                        <div class="tl-dot"></div>
+                        <div class="tl-content">
+                            <div class="tl-head">
+                                <h3>Flutter Developer <span class="tl-tag">Part-Time</span></h3>
+                                <span class="tl-date">Jan 2023 – Aug 2023</span>
+                            </div>
+                            <p class="tl-company">Fiedk · Remote</p>
+                            <ul>
+                                <li>Shipped a dual-role (customer &amp; provider) marketplace app with real-time GPS tracking and polyline routing.</li>
+                                <li>Implemented in-app payments and Firebase push notifications with Clean Architecture and Cubit.</li>
+                            </ul>
                         </div>
-                    </section>
+                    </div>
+                </div>
+                <div class="achievement reveal">
+                    <span class="achievement-badge">★</span>
+                    <div>
+                        <strong>Top Talent Spotlight — The Best of Q</strong>
+                        <span>Qara Digital Solutions, June 2025 — recognized for engineering excellence &amp; team collaboration.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-                    <section class="pane" data-file="proj-fiedk" data-label="fiedk.dart" data-lang="Dart">
-                        <pre class="code dart"><code><span class="c">/// Fiedk — On-Demand Service Marketplace</span>
-<span class="c">/// Live on Google Play</span>
+        <!-- ===== PROJECTS ===== -->
+        <section class="section" id="projects">
+            <div class="section-inner">
+                <p class="kicker reveal">04 · Projects</p>
+                <h2 class="section-title reveal">Selected work</h2>
+                <div class="projects-grid">
 
-<span class="c">// PROBLEM</span>
-<span class="c">// Customers needed live visibility into a provider's arrival,</span>
-<span class="c">// while providers needed a separate app to manage jobs — two</span>
-<span class="c">// different experiences from one backend.</span>
-
-<span class="c">// BUILT</span>
-<span class="c">// A dual-role marketplace app (customer &amp; provider) with real-time</span>
-<span class="c">// GPS tracking, Google Maps polyline routing, live location updates,</span>
-<span class="c">// and in-app payments.</span>
-
-<span class="k">class</span> <span class="t">Fiedk</span> <span class="k">extends</span> <span class="t">ProductionApp</span> <span class="p">{</span>
-  <span class="k">final</span> architecture   <span class="o">=</span> <span class="t">CleanArchitecture</span>();
-  <span class="k">final</span> roles          <span class="o">=</span> [<span class="t">CustomerRole</span>(), <span class="t">ProviderRole</span>()];
-  <span class="k">final</span> stateManagement <span class="o">=</span> <span class="t">Cubit</span>();
-  <span class="k">final</span> maps           <span class="o">=</span> <span class="t">GoogleMapsSDK</span>(features: [<span class="s">'live tracking'</span>, <span class="s">'polyline routing'</span>]);
-<span class="p">}</span>
-
-<span class="c">// RESULT</span>
-<span class="c">// Shipped and live on Google Play, with pixel-accurate</span>
-<span class="c">// Figma-to-Flutter UI delivered for both roles.</span></code></pre>
-                        <div class="pane-links">
-                            <a href="https://play.google.com/store/apps/details?id=com.tregix.fiedk" target="_blank" rel="noopener noreferrer">▸ Google Play</a>
+                    <article class="project-card featured reveal">
+                        <div class="project-top">
+                            <span class="project-tag">B2B · Loyalty</span>
+                            <span class="project-live">● Live</span>
                         </div>
-                    </section>
-
-                    <section class="pane" data-file="proj-alfa" data-label="alfa.dart" data-lang="Dart">
-                        <pre class="code dart"><code><span class="c">/// Alfa — Cosmetics &amp; Pharmacy E-Commerce</span>
-<span class="c">/// Live on Google Play &amp; App Store</span>
-
-<span class="c">// PROBLEM</span>
-<span class="c">// A cosmetics and pharmacy retailer needed a full e-commerce</span>
-<span class="c">// experience — browsing, cart, checkout, order history — backed</span>
-<span class="c">// by secure auth, shipped to both app stores.</span>
-
-<span class="c">// BUILT</span>
-<span class="c">// Shopping flow with cart and order management, PDF invoice</span>
-<span class="c">// generation, JWT + OTP authentication, Firebase Auth/Firestore.</span>
-
-<span class="k">class</span> <span class="t">Alfa</span> <span class="k">extends</span> <span class="t">ProductionApp</span> <span class="p">{</span>
-  <span class="k">final</span> stateManagement <span class="o">=</span> <span class="t">BLoC</span>();
-  <span class="k">final</span> auth           <span class="o">=</span> <span class="t">JwtAuth</span>(otp: <span class="kw">true</span>);
-  <span class="k">final</span> checkout       <span class="o">=</span> <span class="t">CartAndOrders</span>(invoice: <span class="t">PdfExport</span>());
-  <span class="k">final</span> backend        <span class="o">=</span> <span class="t">Firebase</span>(auth: <span class="kw">true</span>, firestore: <span class="kw">true</span>);
-<span class="p">}</span>
-
-<span class="c">// RESULT</span>
-<span class="c">// Live on Google Play and the App Store. Also owned critical</span>
-<span class="c">// bug fixing and performance optimization across iOS and Android.</span></code></pre>
-                        <div class="pane-links">
-                            <a href="https://play.google.com/store/apps/details?id=com.alfa.pharmApp" target="_blank" rel="noopener noreferrer">▸ Google Play</a>
-                            <a href="https://apps.apple.com/us/app/alfa-pharm/id6759933359" target="_blank" rel="noopener noreferrer">▸ App Store</a>
+                        <h3>HSE Rewards</h3>
+                        <p>B2B loyalty &amp; anti-counterfeit platform. Distributors scan QR/NFC to
+                            authenticate products, earn reward points, and redeem gifts — plus a referral
+                            program and live deal feed.</p>
+                        <div class="project-meta"><strong>10,000+</strong> downloads on Google Play</div>
+                        <div class="project-tech"><span>Flutter</span><span>Clean Arch</span><span>Cubit</span><span>QR/NFC</span></div>
+                        <div class="project-links">
+                            <a href="https://play.google.com/store/apps/details?id=com.qara.hse" target="_blank" rel="noopener noreferrer">Google Play →</a>
                         </div>
-                    </section>
+                    </article>
 
-                    <section class="pane" data-file="proj-triage" data-label="triage_ai.dart" data-lang="Dart">
-                        <pre class="code dart"><code><span class="c">/// Triage AI — Medical Emergency App</span>
-<span class="c">/// Production</span>
-
-<span class="c">// PROBLEM</span>
-<span class="c">// In a medical emergency, people often don't know basic first-aid</span>
-<span class="c">// steps or the fastest route to the nearest hospital.</span>
-
-<span class="c">// BUILT</span>
-<span class="c">// On-device AI injury triage using TFLite (works fully offline),</span>
-<span class="c">// a GPS hospital finder with polyline routing, a 20-scenario</span>
-<span class="c">// first-aid library, and full Arabic RTL support.</span>
-
-<span class="k">class</span> <span class="t">TriageAI</span> <span class="k">extends</span> <span class="t">ProductionApp</span> <span class="p">{</span>
-  <span class="k">final</span> inference       <span class="o">=</span> <span class="t">TFLite</span>(onDevice: <span class="kw">true</span>);
-  <span class="k">final</span> stateManagement <span class="o">=</span> <span class="t">BLoC</span>();
-  <span class="k">final</span> maps           <span class="o">=</span> <span class="t">GoogleMapsSDK</span>(feature: <span class="s">'hospital routing'</span>);
-  <span class="k">final</span> localization   <span class="o">=</span> <span class="t">Locale</span>(<span class="s">'ar'</span>, rtl: <span class="kw">true</span>);
-<span class="p">}</span>
-
-<span class="c">// RESULT</span>
-<span class="c">// Production app demonstrating on-device ML integration —</span>
-<span class="c">// triage works with zero network dependency.</span></code></pre>
-                    </section>
-
-                    <section class="pane" data-file="proj-safechild" data-label="safechild.dart" data-lang="Dart">
-                        <pre class="code dart"><code><span class="c">/// SafeChild (رجعني) — Lost &amp; Found</span>
-<span class="c">/// Production · Social Impact</span>
-
-<span class="c">// PROBLEM</span>
-<span class="c">// Matching lost-child reports to sightings is time-sensitive and</span>
-<span class="c">// usually relies on slow, manual coordination.</span>
-
-<span class="c">// BUILT</span>
-<span class="c">// A social-impact app using AI face-recognition (via Cloud</span>
-<span class="c">// Functions) to automatically match missing-children reports</span>
-<span class="c">// against sightings, with offline mode and GPS location picking.</span>
-
-<span class="k">class</span> <span class="t">SafeChild</span> <span class="k">extends</span> <span class="t">ProductionApp</span> <span class="p">{</span>
-  <span class="k">final</span> matching   <span class="o">=</span> <span class="t">CloudFunction</span>(model: <span class="s">'face-recognition'</span>);
-  <span class="k">final</span> backend    <span class="o">=</span> <span class="t">Firebase</span>();
-  <span class="k">final</span> offline    <span class="o">=</span> <span class="t">OfflineFirst</span>(cache: <span class="kw">true</span>);
-<span class="p">}</span>
-
-<span class="c">// RESULT</span>
-<span class="c">// Real-time match notifications — applying AI matching to a</span>
-<span class="c">// time-critical, real-world problem.</span></code></pre>
-                    </section>
-
-                    <section class="pane" data-file="proj-wrd" data-label="wrd.dart" data-lang="Dart">
-                        <pre class="code dart"><code><span class="c">/// Wrd (ورد) — Islamic Companion App</span>
-<span class="c">/// Production · v2.0.16</span>
-
-<span class="c">// PROBLEM</span>
-<span class="c">// Users wanted one reliable app for daily Islamic practice — Quran</span>
-<span class="c">// audio, prayer times, a Hijri calendar — that works offline and</span>
-<span class="c">// doesn't drain battery with background checks.</span>
-
-<span class="c">// BUILT</span>
-<span class="c">// Full Quran audio streaming, GPS-based prayer times, a Hijri</span>
-<span class="c">// calendar, and offline-first architecture with WorkManager-driven</span>
-<span class="c">// background notifications.</span>
-
-<span class="k">class</span> <span class="t">Wrd</span> <span class="k">extends</span> <span class="t">ProductionApp</span> <span class="p">{</span>
-  <span class="k">final</span> stateManagement <span class="o">=</span> <span class="t">BLoC</span>();
-  <span class="k">final</span> storage        <span class="o">=</span> [<span class="t">SQLite</span>(), <span class="t">Hive</span>()];
-  <span class="k">final</span> background     <span class="o">=</span> <span class="t">WorkManager</span>();
-  <span class="k">final</span> audio          <span class="o">=</span> <span class="t">JustAudio</span>();
-<span class="p">}</span>
-
-<span class="c">// RESULT</span>
-<span class="c">// Shipped to v2.0.16 and in active use.</span></code></pre>
-                    </section>
-
-                    <section class="pane" data-file="proj-najda" data-label="najda.dart" data-lang="Dart">
-                        <pre class="code dart"><code><span class="c">/// Najda — Emergency Response Platform</span>
-<span class="c">/// In Progress</span>
-
-<span class="c">// PROBLEM</span>
-<span class="c">// Emergency response coordination across multiple units needs</span>
-<span class="c">// real-time dispatch and tracking with very low tolerance for</span>
-<span class="c">// latency or downtime.</span>
-
-<span class="c">// BUILDING</span>
-<span class="c">// Dispatch, live tracking, and incident-management flows for a</span>
-<span class="c">// large-scale emergency response platform.</span>
-
-<span class="k">class</span> <span class="t">Najda</span> <span class="k">extends</span> <span class="t">InProgressApp</span> <span class="p">{</span>
-  <span class="k">final</span> architecture      <span class="o">=</span> <span class="t">CleanArchitecture</span>();
-  <span class="k">final</span> stateManagement  <span class="o">=</span> <span class="t">Cubit</span>();
-  <span class="k">final</span> maps             <span class="o">=</span> <span class="t">GoogleMapsSDK</span>();
-  <span class="k">final</span> requirements     <span class="o">=</span> [<span class="s">'high reliability'</span>, <span class="s">'low latency'</span>];
-<span class="p">}</span>
-
-<span class="c">// STATUS</span>
-<span class="c">// In progress — built for real operational environments.</span></code></pre>
-                    </section>
-
-                    <section class="pane" data-file="proj-zero" data-label="zero.dart" data-lang="Dart">
-                        <pre class="code dart"><code><span class="c">/// Zero — Barber Booking</span>
-<span class="c">/// Live on Google Play &amp; App Store</span>
-
-<span class="c">// PROBLEM</span>
-<span class="c">// Barber booking apps are usually generic; this one needed branch</span>
-<span class="c">// discovery by map, rich branch detail pages, and a multi-step</span>
-<span class="c">// booking flow that still feels fast.</span>
-
-<span class="c">// BUILT</span>
-<span class="c">// Branch map discovery, collapsing sliver detail screens, paginated</span>
-<span class="c">// reviews, a multi-stage booking gate flow, custom animated bottom</span>
-<span class="c">// navigation, and OTP-based onboarding.</span>
-
-<span class="k">class</span> <span class="t">Zero</span> <span class="k">extends</span> <span class="t">ProductionApp</span> <span class="p">{</span>
-  <span class="k">final</span> stateManagement <span class="o">=</span> <span class="t">Cubit</span>();
-  <span class="k">final</span> navigation      <span class="o">=</span> <span class="t">GoRouter</span>();
-  <span class="k">final</span> maps            <span class="o">=</span> <span class="t">FlutterMap</span>();
-  <span class="k">final</span> layout          <span class="o">=</span> <span class="t">SliverDetailScreens</span>();
-<span class="p">}</span>
-
-<span class="c">// RESULT</span>
-<span class="c">// Shipped and live on Google Play and the App Store.</span></code></pre>
-                        <div class="pane-links">
-                            <a href="https://play.google.com/store/apps/details?id=com.asereid.zeroApp&pcampaignid=web_share" target="_blank" rel="noopener noreferrer">▸ Google Play</a>
-                            <a href="https://apps.apple.com/eg/app/zero-barber-booking/id6805975686?l=ar" target="_blank" rel="noopener noreferrer">▸ App Store</a>
+                    <article class="project-card featured reveal">
+                        <div class="project-top">
+                            <span class="project-tag">Supply Chain</span>
+                            <span class="project-live">● Live</span>
                         </div>
-                    </section>
+                        <h3>Qara Trading</h3>
+                        <p>Supply-chain app for distributors across Egypt, Saudi Arabia, and Kenya to
+                            authenticate products and manage orders digitally.</p>
+                        <div class="project-meta"><strong>28M+</strong> products authenticated · 3 countries</div>
+                        <div class="project-tech"><span>Flutter</span><span>Clean Arch</span><span>GoRouter</span><span>Dio</span></div>
+                        <div class="project-links">
+                            <a href="https://play.google.com/store/apps/details?id=onesource.shiftdigitalsolutions.qaratrading" target="_blank" rel="noopener noreferrer">Google Play →</a>
+                        </div>
+                    </article>
 
-                    <section class="pane" data-file="proj-jarvis" data-label="jarvis.py" data-lang="Python">
-                        <pre class="code py"><code><span class="c"># JARVIS — AI Desktop Assistant</span>
-<span class="c"># Personal Project</span>
+                    <article class="project-card featured reveal">
+                        <div class="project-top">
+                            <span class="project-tag">Marketplace</span>
+                            <span class="project-live">● Live</span>
+                        </div>
+                        <h3>Fiedk</h3>
+                        <p>On-demand marketplace with dual-role architecture (customer &amp; provider),
+                            real-time GPS tracking, polyline routing, and in-app payments.</p>
+                        <div class="project-meta">Dual-role · real-time location</div>
+                        <div class="project-tech"><span>Flutter</span><span>Firebase</span><span>Google Maps</span><span>Cubit</span></div>
+                        <div class="project-links">
+                            <a href="https://play.google.com/store/apps/details?id=com.tregix.fiedk" target="_blank" rel="noopener noreferrer">Google Play →</a>
+                        </div>
+                    </article>
 
-<span class="c"># PROBLEM</span>
-<span class="c"># Wanted a genuinely useful daily AI assistant, not a toy demo —</span>
-<span class="c"># one that runs real tools, takes voice input, and responds live.</span>
+                    <article class="project-card featured reveal">
+                        <div class="project-top">
+                            <span class="project-tag">E-Commerce</span>
+                            <span class="project-live">● Live</span>
+                        </div>
+                        <h3>Alfa</h3>
+                        <p>Cosmetics &amp; pharmacy e-commerce app — full shopping flow with cart, order
+                            management, PDF invoices, and JWT + OTP authentication.</p>
+                        <div class="project-meta">Live on both app stores</div>
+                        <div class="project-tech"><span>Flutter</span><span>BLoC</span><span>REST API</span><span>Firebase</span></div>
+                        <div class="project-links">
+                            <a href="https://play.google.com/store/apps/details?id=com.alfa.pharmApp" target="_blank" rel="noopener noreferrer">Google Play →</a>
+                            <a href="https://apps.apple.com/us/app/alfa-pharm/id6759933359" target="_blank" rel="noopener noreferrer">App Store →</a>
+                        </div>
+                    </article>
 
-<span class="c"># BUILT</span>
-<span class="c"># A Python backend (registry-executor architecture, modular tool</span>
-<span class="c"># registry, LLM integration, voice input) bridged over WebSocket</span>
-<span class="c"># to a Flutter Desktop dashboard.</span>
+                    <article class="project-card featured reveal">
+                        <div class="project-top">
+                            <span class="project-tag">On-Demand</span>
+                            <span class="project-live">● Live</span>
+                        </div>
+                        <h3>Zero — Barber Booking</h3>
+                        <p>Map-based branch discovery, rich branch detail pages with paginated reviews,
+                            a multi-stage booking flow, and OTP-based onboarding.</p>
+                        <div class="project-meta">Live on both app stores</div>
+                        <div class="project-tech"><span>Flutter</span><span>Cubit</span><span>flutter_map</span><span>Firebase</span></div>
+                        <div class="project-links">
+                            <a href="https://play.google.com/store/apps/details?id=com.asereid.zeroApp&pcampaignid=web_share" target="_blank" rel="noopener noreferrer">Google Play →</a>
+                            <a href="https://apps.apple.com/eg/app/zero-barber-booking/id6805975686?l=ar" target="_blank" rel="noopener noreferrer">App Store →</a>
+                        </div>
+                    </article>
 
-<span class="k">class</span> <span class="t">Jarvis</span><span class="p">:</span>
-    <span class="k">def</span> <span class="fn">__init__</span>(self):
-        self.backend    <span class="o">=</span> <span class="s">'Python · registry-executor architecture'</span>
-        self.frontend   <span class="o">=</span> <span class="s">'Flutter Desktop dashboard'</span>
-        self.bridge     <span class="o">=</span> <span class="s">'WebSocket'</span>
-        self.input      <span class="o">=</span> [<span class="s">'text'</span>, <span class="s">'voice'</span>]
+                    <article class="project-card reveal">
+                        <div class="project-top">
+                            <span class="project-tag">AI / Healthcare</span>
+                            <span class="project-live">● Production</span>
+                        </div>
+                        <h3>Triage AI</h3>
+                        <p>On-device AI injury triage using TFLite, a GPS hospital finder with polyline
+                            routing, and a 20-scenario first-aid library — works fully offline.</p>
+                        <div class="project-tech"><span>TFLite</span><span>BLoC</span><span>Google Maps</span></div>
+                    </article>
 
-<span class="c"># STATUS</span>
-<span class="c"># Personal project, built for real daily use — demonstrates</span>
-<span class="c"># full-stack and AI-integration skill beyond mobile Flutter.</span></code></pre>
-                    </section>
+                    <article class="project-card reveal">
+                        <div class="project-top">
+                            <span class="project-tag">Social Impact</span>
+                            <span class="project-live">● Production</span>
+                        </div>
+                        <h3>SafeChild</h3>
+                        <p>AI face-recognition (via Cloud Functions) to match missing-children reports
+                            against sightings, with offline mode and real-time match alerts.</p>
+                        <div class="project-tech"><span>Firebase</span><span>AI Face-Recognition</span><span>Offline-First</span></div>
+                    </article>
 
-                    <!-- CONTACT.SH -->
-                    <section class="pane" data-file="contact" data-label="contact.sh" data-lang="Shell">
-                        <pre class="code sh"><code><span class="c">$ whoami</span>
-AbdElMonem Wagih — Flutter Developer
-Cairo, Egypt · Open to full-time, remote roles
+                    <article class="project-card reveal">
+                        <div class="project-top">
+                            <span class="project-tag">Lifestyle</span>
+                            <span class="project-live">● v2.0.16</span>
+                        </div>
+                        <h3>Wrd (ورد)</h3>
+                        <p>Islamic companion app — Quran audio streaming, GPS prayer times, Hijri
+                            calendar, offline-first with background notifications.</p>
+                        <div class="project-tech"><span>BLoC</span><span>SQLite</span><span>WorkManager</span></div>
+                    </article>
 
-<span class="c">$ cat contact.txt</span>
-Email     <a href="mailto:abdowagih38@gmail.com">abdowagih38@gmail.com</a>
-Phone     <a href="tel:+201024657305">+20 102 465 7305</a>
-GitHub    <a href="https://github.com/Abdelmonem-wagih" target="_blank" rel="noopener noreferrer">github.com/Abdelmonem-wagih</a>
-LinkedIn  <a href="https://www.linkedin.com/in/abdelmonem-wagih-0301ba197" target="_blank" rel="noopener noreferrer">linkedin.com/in/abdelmonem-wagih-0301ba197</a>
+                    <article class="project-card in-progress reveal">
+                        <div class="project-top">
+                            <span class="project-tag">Emergency Response</span>
+                            <span class="project-live building">● In Progress</span>
+                        </div>
+                        <h3>Najda</h3>
+                        <p>Dispatch, live tracking, and incident-management flows for a large-scale
+                            emergency response platform — built for real operational environments.</p>
+                        <div class="project-tech"><span>Clean Arch</span><span>Cubit</span><span>Google Maps</span></div>
+                    </article>
 
-<span class="c">$ ./get-in-touch.sh</span>
-&gt; Reply within 24h. Let's build something. <span class="blink">▌</span></code></pre>
-                    </section>
+                    <article class="project-card in-progress reveal">
+                        <div class="project-top">
+                            <span class="project-tag">Personal · AI</span>
+                            <span class="project-live building">● Side Project</span>
+                        </div>
+                        <h3>Jarvis</h3>
+                        <p>Python AI desktop assistant with a registry-executor architecture, bridged
+                            over WebSocket to a Flutter Desktop dashboard. Text &amp; voice input.</p>
+                        <div class="project-tech"><span>Python</span><span>Flutter Desktop</span><span>WebSocket</span></div>
+                    </article>
 
                 </div>
-            </main>
-        </div>
+            </div>
+        </section>
 
-        <!-- ===== STATUS BAR ===== -->
-        <footer class="status-bar">
-            <span>⎇ main</span>
-            <span class="status-sep">│</span>
-            <span id="statusFile">README.md</span>
-            <span class="status-sep">│</span>
-            <span id="statusLang">Markdown</span>
-            <span class="status-right">✓ build passing · UTF-8</span>
-        </footer>
-    </div>
+        <!-- ===== CONTACT ===== -->
+        <section class="section contact-section" id="contact">
+            <div class="section-inner contact-inner">
+                <p class="kicker reveal">05 · Contact</p>
+                <h2 class="section-title reveal">Let's build something.</h2>
+                <p class="contact-sub reveal">Open to full-time Flutter roles, remote or Cairo-based. I usually reply within 24 hours.</p>
+                <div class="contact-grid reveal">
+                    <a class="contact-card" href="mailto:abdowagih38@gmail.com">
+                        <span class="contact-label">Email</span>
+                        <span class="contact-value">abdowagih38@gmail.com</span>
+                    </a>
+                    <a class="contact-card" href="tel:+201024657305">
+                        <span class="contact-label">Phone</span>
+                        <span class="contact-value">+20 102 465 7305</span>
+                    </a>
+                    <a class="contact-card" href="https://www.linkedin.com/in/abdelmonem-wagih-0301ba197" target="_blank" rel="noopener noreferrer">
+                        <span class="contact-label">LinkedIn</span>
+                        <span class="contact-value">/in/abdelmonem-wagih</span>
+                    </a>
+                    <a class="contact-card" href="https://github.com/Abdelmonem-wagih" target="_blank" rel="noopener noreferrer">
+                        <span class="contact-label">GitHub</span>
+                        <span class="contact-value">@Abdelmonem-wagih</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <span>© 2026 AbdElMonem Wagih</span>
+        <span>Built with Flutter energy, shipped with HTML/CSS.</span>
+    </footer>
 
     <script src="script.js"></script>
 </body>
